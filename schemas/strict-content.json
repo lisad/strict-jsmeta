@@ -1,0 +1,22 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-content",
+
+    "title": "Content vocabulary strict add-on",
+    "$comment": "contentEncoding/contentMediaType/contentSchema only ever apply to string instances. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "if": {
+                "anyOf": [
+                    { "required": ["contentEncoding"] },
+                    { "required": ["contentMediaType"] },
+                    { "required": ["contentSchema"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        }
+    ]
+}

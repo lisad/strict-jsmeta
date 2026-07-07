@@ -1,0 +1,27 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/schema",
+    "$vocabulary": {
+        "https://json-schema.org/draft/2020-12/vocab/core": true,
+        "https://json-schema.org/draft/2020-12/vocab/applicator": true,
+        "https://json-schema.org/draft/2020-12/vocab/unevaluated": true,
+        "https://json-schema.org/draft/2020-12/vocab/validation": true,
+        "https://json-schema.org/draft/2020-12/vocab/meta-data": true,
+        "https://json-schema.org/draft/2020-12/vocab/format-annotation": true,
+        "https://json-schema.org/draft/2020-12/vocab/content": true
+    },
+    "$dynamicAnchor": "meta",
+
+    "title": "Strict Core and Validation specifications meta-schema",
+    "$comment": "Adds type-correspondence checks (e.g. 'contains' requires an array type) on top of the standard 2020-12 meta-schema, without modifying it. Nested subschemas (items, properties values, allOf entries, etc.) are recursively checked against this same strict meta-schema because this file's $dynamicAnchor \"meta\" is outermost in the dynamic scope, so the plain \"#meta\" $dynamicRefs inside meta/applicator etc. resolve back here. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+    "allOf": [
+        { "$ref": "https://json-schema.org/draft/2020-12/schema" },
+
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-applicator" },
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-validation" },
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-unevaluated" },
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-content" },
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-format-annotation" }
+    ],
+    "type": ["object", "boolean"]
+}

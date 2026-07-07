@@ -1,0 +1,22 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-unevaluated",
+
+    "title": "Unevaluated applicator vocabulary strict add-on",
+    "$comment": "Keywords that only make sense for one instance type must be paired with that type. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "if": { "required": ["unevaluatedItems"] },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        },
+        {
+            "if": { "required": ["unevaluatedProperties"] },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        }
+    ]
+}

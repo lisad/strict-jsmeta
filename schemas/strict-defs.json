@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs",
+
+    "title": "Shared type-correspondence predicates for the strict-* overlay schemas",
+    "$comment": "Not a meta-schema on its own. A $defs library pulled in by strict-applicator.json, strict-validation.json, strict-unevaluated.json, strict-content.json and strict-format-annotation.json via $ref. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "$defs": {
+        "typeIncludesArray": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "array" },
+                        { "type": "array", "contains": { "const": "array" } }
+                    ]
+                }
+            }
+        },
+        "typeIncludesObject": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "object" },
+                        { "type": "array", "contains": { "const": "object" } }
+                    ]
+                }
+            }
+        },
+        "typeIncludesString": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "string" },
+                        { "type": "array", "contains": { "const": "string" } }
+                    ]
+                }
+            }
+        },
+        "typeIncludesNumeric": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "number" },
+                        { "const": "integer" },
+                        { "type": "array", "contains": { "enum": ["number", "integer"] } }
+                    ]
+                }
+            }
+        },
+        "typeIncludesBoolean": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "boolean" },
+                        { "type": "array", "contains": { "const": "boolean" } }
+                    ]
+                }
+            }
+        },
+        "typeIncludesNull": {
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "anyOf": [
+                        { "const": "null" },
+                        { "type": "array", "contains": { "const": "null" } }
+                    ]
+                }
+            }
+        }
+    }
+}

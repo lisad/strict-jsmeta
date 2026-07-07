@@ -1,0 +1,38 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-applicator",
+
+    "title": "Applicator vocabulary strict add-on",
+    "$comment": "Keywords that only make sense for one instance type must be paired with that type. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "$comment": "prefixItems/items/contains only ever apply to array instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["prefixItems"] },
+                    { "required": ["items"] },
+                    { "required": ["contains"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        },
+        {
+            "$comment": "properties/patternProperties/additionalProperties/dependentSchemas/propertyNames only ever apply to object instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["properties"] },
+                    { "required": ["patternProperties"] },
+                    { "required": ["additionalProperties"] },
+                    { "required": ["dependentSchemas"] },
+                    { "required": ["propertyNames"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        }
+    ]
+}

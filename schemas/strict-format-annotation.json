@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-format-annotation",
+
+    "title": "Format vocabulary strict add-on",
+    "$comment": "Opinionated: every format defined by the 2020-12 spec is string-only, so this flags 'format' used without a string type. Drop this file from strict-base.json's allOf if you rely on custom formats that target other instance types. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "if": { "required": ["format"] },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        }
+    ]
+}

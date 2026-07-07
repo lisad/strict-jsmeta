@@ -1,0 +1,4 @@
+{
+    "$comment": "\"properties\" only constrains object instances, but \"type\": \"object\" is missing, so non-object instances trivially pass unchecked. Fix: add \"type\": \"object\".",
+    "properties": { "name": { "type": "string" }, "tShirtSize": { "type": "string" } }
+}

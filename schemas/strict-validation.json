@@ -1,0 +1,127 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-validation",
+
+    "title": "Validation vocabulary strict add-on",
+    "$comment": "Keywords that only make sense for one instance type must be paired with that type. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "$comment": "multipleOf/maximum/exclusiveMaximum/minimum/exclusiveMinimum only ever apply to number or integer instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["multipleOf"] },
+                    { "required": ["maximum"] },
+                    { "required": ["exclusiveMaximum"] },
+                    { "required": ["minimum"] },
+                    { "required": ["exclusiveMinimum"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric"
+            }
+        },
+        {
+            "$comment": "maxLength/minLength/pattern only ever apply to string instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["maxLength"] },
+                    { "required": ["minLength"] },
+                    { "required": ["pattern"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        },
+        {
+            "$comment": "maxItems/minItems/uniqueItems/maxContains/minContains only ever apply to array instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["maxItems"] },
+                    { "required": ["minItems"] },
+                    { "required": ["uniqueItems"] },
+                    { "required": ["maxContains"] },
+                    { "required": ["minContains"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        },
+        {
+            "$comment": "maxProperties/minProperties/required/dependentRequired only ever apply to object instances",
+            "if": {
+                "anyOf": [
+                    { "required": ["maxProperties"] },
+                    { "required": ["minProperties"] },
+                    { "required": ["required"] },
+                    { "required": ["dependentRequired"] }
+                ]
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: any string among the enum's values requires a string type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "string" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: any number among the enum's values requires a numeric type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "number" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: any boolean among the enum's values requires a boolean type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "boolean" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: a null among the enum's values requires a null type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "null" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: any object among the enum's values requires an object type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "object" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        },
+        {
+            "$comment": "enum values must correspond to the declared type: any array among the enum's values requires an array type",
+            "if": {
+                "required": ["enum"],
+                "properties": { "enum": { "contains": { "type": "array" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        }
+    ]
+}
