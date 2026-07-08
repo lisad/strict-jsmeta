@@ -17,3 +17,76 @@ Some principles for 'strict':
 * Type should usually be stated, not inferred.
 * When a type is stated, the other keywords operating in scope should not be inconsistent.
 
+# Illustrative Example
+
+~~~ json
+  {
+    "description": "Movie data model - passes the minimum requirements for a valid schema",
+    "type": "object",
+    "properties": {
+      "title": { "type": "string" },
+      "length": { "type": "integer", "minLength": 10 },
+      "rating": { "enum": ["G", "PG", "PG-13", "R", "NC-17"] },
+      "reviews": {
+        "items": {
+          "type": "object",
+          "properties": {
+              "comment": { "type": "string" },
+              "commentDate": { "type": "string", "format": "date" }
+          },
+          "required": ["comment", "commentDate"]
+        }
+      }
+    },
+    "required": ["title", "rating"]
+  }
+
+~~~
+
+This simple schema for movies is still helpful, but a few things could go wrong.  
+
+First, the "minLength" keyword is defined for strings, not integers.  Surely the author of the schema
+meant "minimum", but since they used "minLength", it will never be applied.  Movies of length
+0 or 1 will be allowed by this schema. 
+
+More subtle, the rating field includes enum values that are strings, but doesn't strictly state 
+that the rating must be a string.  This doesn't cause errors any time soon.  Eventually, schema drift
+will be harder to detect - somebody could add a 17 value to the enum and that could break
+code that assumed ratings are all supposed to be strings.  Form generation code using this
+schema might pick sub-optimal widgets, not knowing the values are all supposed to be strings. 
+
+Finally, the "items" keyword is used to make sure that reviews of the movie have both a comment
+and a commentDate.  But since the "reviews" property is never limited to being an "array",
+somebody could submit a movie with a "reviews" value of simply "no".  This presents a validation hole
+where by using a different type, submitted data could pass the validator and bypass the intent.
+
+Catching and fixing these errors makes the schema more foolproof for validation and for code gen. 
+
+
+~~~ json
+  {
+    "description": "Movie data model - passes strict validation as well.",
+    "type": "object",
+    "properties": {
+      "title": { "type": "string" },
+      "length": { "type": "integer", "minimum": 10 },
+      "rating": { 
+        "type": "string",
+        "enum": ["G", "PG", "PG-13", "R", "NC-17"]
+      },
+      "reviews": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+              "comment": { "type": "string" },
+              "commentDate": { "type": "string", "format": "date" }
+          },
+          "required": ["comment", "commentDate"]
+        }
+      }
+    },
+    "required": ["title", "rating"]
+  }
+
+~~~

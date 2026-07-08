@@ -1,0 +1,10 @@
+{
+    "$comment": "\"rating\" uses \"enum\" without a \"type\", so nothing stops a future edit from mixing in a non-string value (e.g. a numeric age rating) undetected. \"length\" declares \"type\": \"integer\" but also has \"minLength\", a string-only keyword that silently never applies to integers. Fix: add \"type\": \"string\" to rating, and replace minLength with minimum on length.",
+    "type": "object",
+    "properties": {
+        "title": { "type": "string" },
+        "rating": { "enum": ["G", "PG", "PG-13", "R", "NC-17"] },
+        "length": { "type": "integer", "minLength": 10 }
+    },
+    "required": ["title", "rating"]
+}

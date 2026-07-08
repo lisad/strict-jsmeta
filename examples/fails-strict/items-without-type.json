@@ -1,0 +1,18 @@
+{
+    "$comment": "\"reviews\" constrains what each array item must look like via \"items\", but never declares \"type\": \"array\". So an instance where reviews is an object or a string sails through untouched -- e.g. { \"reviews\": { \"comment\": \"not an array!\", \"commentDate\": \"2026-01-01\" } } passes, because \"items\" is silently skipped for non-array instances. Fix: add \"type\": \"array\" to reviews.",
+    "type": "object",
+    "properties": {
+        "title": { "type": "string" },
+        "reviews": {
+            "items": {
+                "type": "object",
+                "properties": {
+                    "comment": { "type": "string" },
+                    "commentDate": { "type": "string", "format": "date" }
+                },
+                "required": ["comment", "commentDate"]
+            }
+        }
+    },
+    "required": ["title"]
+}
