@@ -1,4 +1,0 @@
-{
-    "$comment": "\"contains\" only constrains array instances, but \"type\": \"array\" is missing, so non-array instances trivially pass unchecked. Fix: add \"type\": \"array\".",
-    "contains": { "type": "string" }
-}

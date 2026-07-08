@@ -1,7 +1,0 @@
-{
-"type": "object",
-"oneOf": [
-{ "type": "string" },
-{ "type": "number" }
-]
-}

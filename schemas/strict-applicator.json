@@ -33,6 +33,65 @@
             "then": {
                 "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
             }
+        },
+        {
+            "$comment": "a oneOf/anyOf branch that declares its own \"type\" must be compatible with the sibling \"type\": if the outer type excludes a category entirely, no branch of that category could ever be the one that matches, which is almost always a mistake (e.g. { \"type\": \"object\", \"oneOf\": [{ \"type\": \"string\" }, { \"type\": \"number\" }] } can never validate anything). Repeated once per type category because plain 2020-12 schemas can't compare one sibling's value against another's.",
+            "allOf": [
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray" }
+                },
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject" }
+                },
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString" }
+                },
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric" }
+                },
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean" }
+                },
+                {
+                    "if": {
+                        "anyOf": [
+                            { "required": ["oneOf"], "properties": { "oneOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull" } } } },
+                            { "required": ["anyOf"], "properties": { "anyOf": { "contains": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull" } } } }
+                        ]
+                    },
+                    "then": { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull" }
+                }
+            ]
         }
     ]
 }

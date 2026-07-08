@@ -18,6 +18,7 @@ PASSES_STRICT_ENUM_TYPE = [
 # strict add-on's enum/type-correspondence rules.
 FAILS_STRICT_ENUM_TYPE = [
     {"type": "string", "enum": [80, 443]},
+    {"type": "string", "enum": [ [], {} ]},
     {"type": "string", "enum": [True]},
     {"type": "integer", "enum": ["1"]},
     {"type": "object", "enum": [[1, 2]]},
