@@ -16,6 +16,19 @@ Some principles for 'strict':
 
 * Type should usually be stated, not inferred.
 * When a type is stated, the other keywords operating in scope should not be inconsistent.
+* More error causes TBD
+
+# Quick use guide
+
+This repository has a number of passing and failing schemas in a test suite to validate
+that the strict meta-schema catches the issues it's supposed to.  Setup the project and
+run 'pytest' to confirm.
+
+To validate your own schemas, use code similar to the validators in validators.py, or
+the equivalent in any other programming language with a JSON Schema validation library
+built-in or added-on.
+You are welcome to reference the strict schemas in /schemas or copy for your own usage.
+
 
 # Illustrative Example
 

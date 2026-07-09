@@ -1,4 +1,4 @@
-from conftest import strict_validator, base_validator
+from validators import strict_validator, base_validator
 
 def assert_fails_strict(schema):
   assert not strict_validator().is_valid(schema), (
