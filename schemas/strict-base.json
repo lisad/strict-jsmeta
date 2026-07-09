@@ -21,7 +21,8 @@
         { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-validation" },
         { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-unevaluated" },
         { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-content" },
-        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-format-annotation" }
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-format-annotation" },
+        { "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-meta-data" }
     ],
     "type": ["object", "boolean"]
 }

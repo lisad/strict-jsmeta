@@ -1,0 +1,70 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-meta-data",
+
+    "title": "Meta-data vocabulary strict add-on",
+    "$comment": "\"default\" is a pure annotation -- the base meta-schema never checks it against the schema's own \"type\", so a mismatched default (e.g. \"type\": \"object\" with \"default\": null) silently slips through. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+
+    "allOf": [
+        {
+            "$comment": "default's value must correspond to the declared type: a string default requires a string type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "string" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        },
+        {
+            "$comment": "default's value must correspond to the declared type: a numeric default requires a numeric type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "number" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric"
+            }
+        },
+        {
+            "$comment": "default's value must correspond to the declared type: a boolean default requires a boolean type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "boolean" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean"
+            }
+        },
+        {
+            "$comment": "default's value must correspond to the declared type: a null default requires a null type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "null" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull"
+            }
+        },
+        {
+            "$comment": "default's value must correspond to the declared type: an object default requires an object type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "object" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        },
+        {
+            "$comment": "default's value must correspond to the declared type: an array default requires an array type",
+            "if": {
+                "required": ["default"],
+                "properties": { "default": { "type": "array" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        }
+    ]
+}

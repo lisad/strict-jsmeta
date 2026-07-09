@@ -26,7 +26,10 @@ run 'pytest' to confirm.
 
 To validate your own schemas, use code similar to the validators in validators.py, or
 the equivalent in any other programming language with a JSON Schema validation library
-built-in or added-on.
+built-in or added-on.  Be sure to also use strict JSON parsing.  By the time JSON is
+parsed, errors like duplicate keys in the same location (e.g. defining a value as "string"
+then redefining as "number") cannot be caught by a meta-schema. 
+
 You are welcome to reference the strict schemas in /schemas or copy for your own usage.
 
 
@@ -73,7 +76,9 @@ and a commentDate.  But since the "reviews" property is never limited to being a
 somebody could submit a movie with a "reviews" value of simply "no".  This presents a validation hole
 where by using a different type, submitted data could pass the validator and bypass the intent.
 
-Catching and fixing these errors makes the schema more foolproof for validation and for code gen. 
+Catching and fixing these errors makes the schema more foolproof for validation and for code gen.
+The following schema passes strict AND base validation, and more completely and clearly constrains
+valid data. 
 
 
 ~~~ json
