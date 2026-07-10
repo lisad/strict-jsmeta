@@ -3,7 +3,7 @@
     "$id": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-meta-data",
 
     "title": "Meta-data vocabulary strict add-on",
-    "$comment": "\"default\" is a pure annotation -- the base meta-schema never checks it against the schema's own \"type\", so a mismatched default (e.g. \"type\": \"object\" with \"default\": null) silently slips through. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
+    "$comment": "\"default\" and \"examples\" are pure annotations -- the base meta-schema never checks them against the schema's own \"type\", so a mismatched default or example (e.g. \"type\": \"object\" with \"default\": null, or \"type\": \"integer\" with \"examples\": [\"27017\"]) silently slips through. TODO: replace the https://example.com/json-schema-meta-strict placeholder with the real publish location.",
 
     "allOf": [
         {
@@ -61,6 +61,66 @@
             "if": {
                 "required": ["default"],
                 "properties": { "default": { "type": "array" } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: any string among the examples requires a string type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "string" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesString"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: any number among the examples requires a numeric type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "number" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNumeric"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: any boolean among the examples requires a boolean type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "boolean" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesBoolean"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: a null among the examples requires a null type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "null" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesNull"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: an object among the examples requires an object type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "object" } } }
+            },
+            "then": {
+                "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesObject"
+            }
+        },
+        {
+            "$comment": "examples values must correspond to the declared type: an array among the examples requires an array type",
+            "if": {
+                "required": ["examples"],
+                "properties": { "examples": { "contains": { "type": "array" } } }
             },
             "then": {
                 "$ref": "https://example.com/json-schema-meta-strict/2020-12/meta/strict-defs#/$defs/typeIncludesArray"

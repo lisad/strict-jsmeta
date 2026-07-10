@@ -1,8 +1,8 @@
 
 # Strict meta-schema for JSON Schemas.
 
-The standard meta-schema for JSON Schemas is useful although it is not strict.  However,
-if a schema author wants to apply more strict validation to their schema, in order to 
+The standard meta-schema for JSON Schemas (2020-12 version) is useful although it is not strict.
+If a schema author wants to apply more strict validation to their schema, in order to 
 close a number of common holes or fix a number of common oversights, a strict meta-schema
 could also be useful.  Making a JSON schema correspond to the strict meta-schema will
 probably make it longer, so less concise and readable when documentation is the point
@@ -14,9 +14,9 @@ errors.
 
 Some principles for 'strict': 
 
-* Type should usually be stated, not inferred.
+* Type should usually be stated, not inferred. Mistyping was one of the most common errors found.
 * When a type is stated, the other keywords operating in scope should not be inconsistent.
-* More error causes TBD
+* When a type is stated, meta-data (examples, default) should not be inconsistent.
 
 # Quick use guide
 
@@ -108,3 +108,64 @@ valid data.
   }
 
 ~~~
+
+# Further work
+
+## Require more things to be stated explicitly
+
+Some types of things could be made more explicit but at the cost of getting more and more verbose.
+
+For example, while the author probably meant to put "additionalProperties" at the same level as
+"properties", this instead defines a property called "additionalProperties". This is perfectly legal.
+
+~~~ json
+  {
+    "type": "object",
+    "properties": {
+      "image": { "type": "string" },
+      "additionalProperties": false
+    }
+  }
+~~~
+
+One approach would be to require "additionalProperties" to be explicit whenever "properties" is used,
+because then the author would notice it was at the wrong layer. But that would be verbose all the
+time and maybe not catch very many errors.
+
+## Forbid all unrecognized keywords
+
+In this example, "min" and "max" are supposed to be "minimum" and "maximum", but to forbid
+mis-spellings with a meta-schema would involve forbidding all unrecognized keywords at a level
+where a keyword is expected.
+
+~~~ json
+  {
+    "type": "number",
+    "min": 100,
+    "max": 599,
+    "integer": true
+  }
+~~~
+
+That would catch this kind of error too, when the author accidentally creates whole schema
+sections that doesn't do anything.
+
+~~~ json
+  {
+    "type": "object",
+    "date_of_birth": {
+      "type": "string",
+      "format": "date",
+    }
+  }
+~~~
+
+Since "date_of_birth" isn't a keyword, and it isn't inside the 
+"properties" keyword, it doesn't do anything. Forbidding all unrecognized keywords is
+a very severe approach to preventing this kind of error.
+
+## Forbid unknown "format" values
+
+Errors like using "format": "url" or "format": "e-mail" or "type": "int" are easy to make.
+(They should be "uri", "email" and "integer").  Yet forbidding all these values seems severe.
+The base meta-schema already catches "type": "int" so that's good. 
